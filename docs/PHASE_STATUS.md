@@ -8,7 +8,7 @@
 | 3 Diagnosis | Complete |
 | 4 Dashboard | Complete |
 | 5 Regression and experiments | Complete, except that pinned content is verified on mock data only |
-| 6 Hardening and release | Complete, except that the CI workflow has never run |
+| 6 Hardening and release | Complete |
 
 Last checked on 26 December 2026, on Windows 11 with Python 3.12 and Node 24.
 
@@ -28,7 +28,10 @@ Last checked on 26 December 2026, on Windows 11 with Python 3.12 and Node 24.
 | Dashboard production build | Pass |
 | Browser test in Microsoft Edge, whole workflow | 1 passed |
 
-Checked by hand:
+GitHub Actions also passes: Python on Linux and Windows, PostgreSQL, the dashboard with its browser test, and the
+Docker setup.
+
+Checked by hand, before the project was renamed from ExaTrace:
 
 - `docker compose` builds and starts all three services, and the demo runs against them on PostgreSQL.
 - The Docker stack refuses unknown hosts and origins, and its log had no errors.
@@ -46,7 +49,6 @@ Checked by hand:
 - **Snapshot is not verified against real historical content.** The Exa plan used for testing answers with
   `SNAPSHOT_NOT_ON_PLAN`. That error is verified live. Pinning and missing versions are verified on the mock.
 - **A historical ranking cannot be reproduced.** The dashboard says so wherever a cutoff is used.
-- The GitHub Actions workflow is written but has not run, because the repository has not been pushed.
 - Cases and experiments run one search at a time, inside the request. There are no scheduled runs or alerts.
 - Experiments run each request once, so they do not separate an effect from normal variation.
 - Cases cannot be edited or deleted. Save a new one instead.
