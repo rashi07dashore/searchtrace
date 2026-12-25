@@ -1,0 +1,56 @@
+[project]
+name = "searchtrace-workspace"
+version = "0.1.0"
+description = "Development workspace for SearchTrace."
+requires-python = ">=3.12"
+dependencies = ["searchtrace", "searchtrace-diagnosis", "searchtrace-api"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/python-sdk", "services/diagnosis", "apps/api"]
+
+[tool.uv.sources]
+searchtrace = { workspace = true }
+searchtrace-diagnosis = { workspace = true }
+searchtrace-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5,<3",
+    "pytest>=9.2,<10",
+    "pytest-asyncio>=1.5,<2",
+    "ruff>=0.17.8,<0.18",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests/unit"]
+addopts = "-ra --strict-markers --import-mode=importlib -m 'not live and not postgres'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: calls the real Exa API and costs money; needs EXA_API_KEY",
+    "postgres: needs a running PostgreSQL (SEARCHTRACE_TEST_POSTGRES_URL)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S", "T20", "RUF", "PT"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S603", "S101", "S105", "S106"]
+"examples/**" = ["T201"]
+"scripts/**" = ["T201", "S603", "S607"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+# Pydantic's documented pattern puts @computed_field above @property.
+disable_error_code = ["prop-decorator"]
+files = ["packages/python-sdk/src", "services/diagnosis/src", "apps/api/src", "examples/research-agent"]

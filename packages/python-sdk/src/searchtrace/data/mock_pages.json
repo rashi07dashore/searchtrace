@@ -1,0 +1,111 @@
+{
+  "notice": "Synthetic demo data. Lumen is a fictional library; these pages do not exist.",
+  "pages": [
+    {
+      "url": "https://docs.lumen.example/migration/v2",
+      "published": "2026-03-10",
+      "versions": [
+        {
+          "stored_at": "2026-03-12",
+          "title": "Lumen v2 migration guide",
+          "text": "Lumen v2 changes the client API. The connect() function was removed; create a Client instead. The timeout argument is now given in seconds. Deprecated aliases keep working until v3."
+        },
+        {
+          "stored_at": "2026-09-15",
+          "title": "Lumen v2 migration guide",
+          "text": "Lumen v2 changes the client API. The connect() function was removed; create a Client instead. The timeout argument is now given in milliseconds. Deprecated aliases were removed in v2.4."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.lumen.example/changelog",
+      "published": "2026-03-01",
+      "versions": [
+        {
+          "stored_at": "2026-03-05",
+          "title": "Lumen changelog",
+          "text": "Version 2.0 removes connect() and adds Client. Version 1.9 marks connect() as deprecated. Breaking API changes are listed in the migration guide."
+        }
+      ]
+    },
+    {
+      "url": "https://code.example/lumen/releases/tag/v2.0.0",
+      "published": "2026-03-01",
+      "versions": [
+        {
+          "stored_at": "2026-03-02",
+          "title": "Lumen 2.0.0 release notes",
+          "text": "Breaking: connect() is gone. New Client class with connection pooling. See the migration guide for API changes."
+        },
+        {"stored_at": "2026-10-01", "removed": true, "title": "", "text": ""}
+      ]
+    },
+    {
+      "url": "https://docs.lumen.example/client",
+      "published": "2026-03-08",
+      "versions": [
+        {
+          "stored_at": "2026-03-10",
+          "title": "Client reference",
+          "text": "The Client class replaces connect(). Pass timeout and retries to the constructor. The client API is safe to share between threads."
+        },
+        {
+          "stored_at": "2026-10-20",
+          "title": "Client reference",
+          "text": "The Client class replaces connect(). Pass timeout and retries to the constructor. The client API is safe to share between threads.",
+          "fetch_error": true
+        }
+      ]
+    },
+    {
+      "url": "https://blog.example/lumen-v2-upgrade",
+      "published": "2026-04-02",
+      "versions": [
+        {
+          "stored_at": "2026-04-03",
+          "title": "Upgrading a service to Lumen v2",
+          "text": "We moved forty services to Lumen v2 in a week. Most of the migration was replacing connect() calls."
+        },
+        {
+          "stored_at": "2026-11-01",
+          "title": "Upgrading a service to Lumen v2",
+          "text": "We moved forty services to Lumen v2 in a week. Most of the migration was replacing connect() calls.",
+          "boost": 9
+        }
+      ]
+    },
+    {
+      "url": "https://forum.example/t/lumen-timeout-units?id=88",
+      "published": "2026-10-05",
+      "versions": [
+        {
+          "stored_at": "2026-10-06",
+          "title": "Lumen v2 timeout changes broke our client",
+          "text": "After the latest API changes our requests time out at once. It looks like the timeout units are different from the migration guide we followed."
+        }
+      ]
+    },
+    {
+      "url": "https://aggregator.example/best-http-libraries",
+      "published": "2026-10-12",
+      "versions": [
+        {
+          "stored_at": "2026-10-13",
+          "title": "Ten HTTP libraries compared: Lumen API changes, migration and more",
+          "text": "A list of popular libraries. Lumen v2 is mentioned briefly."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.lumen.example/v1/quickstart",
+      "published": "2025-02-01",
+      "versions": [
+        {
+          "stored_at": "2025-02-03",
+          "title": "Lumen v1 quickstart",
+          "text": "Call connect() with a host name to open a connection. This page describes version 1."
+        }
+      ]
+    }
+  ]
+}

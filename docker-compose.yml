@@ -1,0 +1,51 @@
+# The whole of SearchTrace with PostgreSQL:  docker compose up --build
+# Everything is reachable from this computer only. SearchTrace has no login, so do not expose it.
+name: searchtrace
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: searchtrace
+      POSTGRES_PASSWORD: ${SEARCHTRACE_DB_PASSWORD:-searchtrace-local}
+      POSTGRES_DB: searchtrace
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "searchtrace"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    environment:
+      # Read from .env. Leave it empty to use mock data only.
+      EXA_API_KEY: ${EXA_API_KEY:-}
+      SEARCHTRACE_DATABASE_URL: postgresql+psycopg://searchtrace:${SEARCHTRACE_DB_PASSWORD:-searchtrace-local}@db:5432/searchtrace
+      SEARCHTRACE_CAPTURE_MODE: ${SEARCHTRACE_CAPTURE_MODE:-metadata}
+      SEARCHTRACE_RETENTION_DAYS: ${SEARCHTRACE_RETENTION_DAYS:-}
+      SEARCHTRACE_ENVIRONMENT: production
+      SEARCHTRACE_ALLOWED_HOSTS: localhost,127.0.0.1,api
+    ports:
+      - 127.0.0.1:${SEARCHTRACE_API_PORT:-8000}:8000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: infra/dashboard.Dockerfile
+    environment:
+      SEARCHTRACE_API_URL: http://api:8000
+    ports:
+      - 127.0.0.1:${SEARCHTRACE_DASHBOARD_PORT:-3000}:3000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db:
